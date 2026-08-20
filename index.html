@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17333d">
+  <title>Cable Inspection Tracker - Offline</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell grid-pattern">
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="logo">⌁</div>
+      <div>
+        <div class="kicker">CABLE QUALITY</div>
+        <h1>تتبع فحص الكابلات</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2>لوحة المراقبة</h2>
+          <p>سجل كل كابل تم فحصه وراقب النتائج ديالك.</p>
+        </div>
+        <div class="live" id="live-label">● Offline</div>
+      </div>
+
+      <div class="stats">
+        <article class="stat-card"><span>المجموع</span><strong id="total-count">0</strong></article>
+        <article class="stat-card ok-card"><span>OK</span><strong id="ok-count">0</strong></article>
+        <article class="stat-card nok-card"><span>NOK</span><strong id="nok-count">0</strong></article>
+        <article class="stat-card rate-card"><span>نسبة OK</span><strong id="ok-rate">0%</strong></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span class="icon">✓</span>
+        <div>
+          <h2>تسجيل فحص جديد</h2>
+          <p>دخل معلومات الكابل واختار النتيجة.</p>
+        </div>
+      </div>
+
+      <form id="inspection-form" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="cable-number">رقم الكابل *</label>
+            <input id="cable-number" class="form-field mono" type="text" autocomplete="off" required autofocus>
+          </div>
+          <div>
+            <label for="operator-name">اسم العامل</label>
+            <input id="operator-name" class="form-field" type="text" autocomplete="name">
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>نتيجة الفحص *</legend>
+          <div class="choices">
+            <div>
+              <input id="result-ok" class="choice-input" type="radio" name="result" value="OK" checked>
+              <label for="result-ok" class="choice-label ok-choice">✓ <span>OK</span></label>
+            </div>
+            <div>
+              <input id="result-nok" class="choice-input" type="radio" name="result" value="NOK">
+              <label for="result-nok" class="choice-label nok-choice">✕ <span>NOK</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div id="defect-wrap" class="hidden">
+          <label for="defect-reason">سبب المشكل *</label>
+          <input id="defect-reason" class="form-field" type="text" autocomplete="off">
+        </div>
+
+        <div class="actions">
+          <button id="save-button" class="btn btn-save" type="submit">حفظ الفحص</button>
+          <button id="clear-all-button" class="btn btn-danger-outline" type="button">مسح جميع البيانات</button>
+          <p id="form-message" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="history">
+      <div class="section-heading">
+        <div>
+          <h2>سجل الفحوصات</h2>
+          <p>قلب، فلتر وصدر البيانات ديالك بصيغة CSV.</p>
+        </div>
+        <button id="export-button" class="btn btn-dark" type="button">⬇ تصدير CSV</button>
+      </div>
+
+      <div class="filter-panel">
+        <div>
+          <label for="search-cable">البحث برقم الكابل</label>
+          <input id="search-cable" class="form-field" type="search" placeholder="مثلاً: CAB-001">
+        </div>
+        <div>
+          <label for="date-filter">التاريخ</label>
+          <input id="date-filter" class="form-field" type="date">
+        </div>
+        <div>
+          <label for="result-filter">النتيجة</label>
+          <select id="result-filter" class="form-field">
+            <option value="all">الكل</option>
+            <option value="OK">OK</option>
+            <option value="NOK">NOK</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم الكابل</th>
+              <th>النتيجة</th>
+              <th>سبب المشكل</th>
+              <th>العامل</th>
+              <th>التاريخ</th>
+              <th>الساعة</th>
+            </tr>
+          </thead>
+          <tbody id="inspection-list"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">▱</div>
+          <strong>ما كاين حتى سجل</strong>
+          <p>سجل أول فحص ديال كابل باش يبان هنا.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>يخدم Offline — البيانات محفوظة محلياً فهاد الجهاز.</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
